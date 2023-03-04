@@ -5,47 +5,47 @@ import Footer from '../../components/Footer.astro';
 
 import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
 
-import apps from '../../content/apps.json';
+import apps from '../../../../data/pca.json';
 ---
 
 <!DOCTYPE html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+
 		<style>
-			ul {
-				list-style-type: none;
-				padding: unset;
+			main {
+				grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 			}
-			ul li {
-				display: flex;
+
+			a {
+				display: contents;
 			}
-			ul li :global(time) {
-				flex: 0 0 130px;
-				font-style: italic;
-				color: #595959;
-			}
-			ul li a:visited {
-				color: #8e32dc;
+
+			section {
+				display: grid;
+				gap: 0.5rem;
+				padding: 1rem;
+				border-radius: 1rem;
+				background-color: rgba(255, 255, 255, 0.2);
 			}
 		</style>
 	</head>
+
 	<body>
 		<Header />
+
 		<main>
-			<section>
-				<ul>
-					{
-						apps.map((app) => (
-							<li>
-								<output>{app.contract_address}</output>
-								<a href={`/apps/${app.contract_address}/`}>{app.contract_address}</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
+			{apps.map((app) => (
+				<a href={`/apps/0x${app.address}`}>
+					<section>
+						<h3>{app.name}</h3>
+						<output>0x{app.address}</output>
+					</section>
+				</a>
+			))}
 		</main>
+
 		<Footer />
 	</body>
 </html>
